@@ -216,8 +216,6 @@ MapGetI32Result map_get_i32(map map, str k) {
         return res;
     }
 
-
-
     MapGetResult resp = map_get(map, k);
     res.v = resp.v.item.i32;
     res.err = resp.err;
