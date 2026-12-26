@@ -2,6 +2,8 @@
 #include <string.h>
 #include "base.h"
 
+#define MAP_CAPACITY 100000
+
 typedef enum {
     MapI32,
     MapStr
@@ -72,7 +74,7 @@ void map_free(map* map);
 
 MapMakeResult map_make(MapValueType type) {
     MapMakeResult res;
-    u64 cap = 100000;
+    u64 cap = MAP_CAPACITY;
     map m = { .type = type, .cap = cap };
     switch(type) {
         case MapI32: 
