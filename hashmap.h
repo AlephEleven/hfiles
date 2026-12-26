@@ -57,7 +57,6 @@ typedef struct {
 } MapGetI32Result;
 
 
-
 MapMakeResult map_make(MapValueType type);
 MapHashResult _map_hash(map map, str k);
 
