@@ -9,6 +9,8 @@ List of .h files for C
 
 #### hashmap
 
+Set/Get from a string hashmap.
+
 ```c
 
     map map = map_make(MapStr).map;
