@@ -79,12 +79,14 @@ MapMakeResult map_make(MapValueType type) {
     switch(type) {
         case MapI32: 
             {
-                m._table.i32 = calloc(cap, sizeof(i32));
+                m._table.i32 = malloc(cap*sizeof(i32));
+                memset(m._table.i32, 0, cap);
                 break;
             }
         case MapStr:
             {
                 m._table.str = calloc(cap, sizeof(str));
+                memset(m._table.str, 0, cap);
                 break;
             }
     }
