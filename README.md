@@ -24,3 +24,72 @@ List of .h files for C
     map_free(&map);
 
 ```
+
+### cli
+
+Http server config built from Cli, argc/argv parsed via cli_parse(...)
+
+```c
+    Cli cli = {
+        .helpcmd = "help",
+        .title = "Local HTTP Server",
+        .desc = "demo of cli parser for pulling host/port and booleans.",
+        .var_count = 4,
+        .vars = (CliVariable[]) {
+            {
+                .k = "Name",
+                .desc = "Server name.",
+                .type = CliStr,
+                .required = true,
+            },
+            {
+                .k = "host",
+                .desc = "Host name.",
+                .type = CliStr,
+                .notset.str = "localhost",
+            },
+            {
+                .k = "port",
+                .desc = "Port number.",
+                .type = CliI32,
+                .notset.i32 = 8000,
+            },
+            {
+                .k = "https_enabled",
+                .desc = "Whether to use HTTPS",
+                .type = CliBool,
+                .notset.bool = true,
+            }
+        },
+        .cmd_count = 1,
+        .cmds = (CliCmd[]) {
+            {
+                .title = "help",
+                .desc = "Displays available commands",
+                .cmd = Help
+            },
+        }
+    };
+
+    CliError err = cli_parse(&cli, argc, argv);
+    if (err) {
+        printf("Found error in cli_parse: %d\n", err);
+        return true;
+    }
+
+    printf("calledcmd=%s, entrypoint=%s\n", cli._calledcmd, cli._entrypoint);
+    for(i32 i = 0; i < cli.var_count; i++) {
+        CliVariable var = cli.vars[i];
+        switch (var.type) {
+            case CliStr: { printf("%s = %s\n", var.k, var.v.str); break; }
+            case CliI32: { printf("%s = %d\n", var.k, var.v.i32); break; }
+            case CliBool: { printf("%s = %d\n", var.k, var.v.bool); break; }
+        }
+    }
+```
+
+Run
+
+```bash
+./main help Name=test-server host=example.com port=6767
+```
