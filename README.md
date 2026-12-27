@@ -68,7 +68,6 @@ Http server config built from Cli, argc/argv parsed via cli_parse(...)
             {
                 .title = "help",
                 .desc = "Displays available commands",
-                .cmd = Help
             },
         }
     };
