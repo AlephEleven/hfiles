@@ -31,7 +31,6 @@ typedef struct {
 } CliVariable;
 
 typedef struct {
-    void* cmd;
     str title;
     str desc;
 } CliCmd;
