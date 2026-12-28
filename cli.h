@@ -13,19 +13,13 @@ typedef enum {
     CliBool
 } CliVariableType;
 
+typedef union {i32 i32; str str; b32 bool;} CliVariableValue;
+
 typedef struct {
     CliVariableType type;
     str k;
-    union {
-        i32 i32;
-        str str;
-        b32 bool;
-    } v;
-    union {
-        i32 i32;
-        str str;
-        b32 bool;
-    } notset;
+    CliVariableValue v;
+    CliVariableValue notset;
     str desc;
     b32 required;
 } CliVariable;
@@ -105,22 +99,19 @@ CliError _cli_populate_from_argmap(Cli* cli, map map) {
         if (var_v.err && var.required) {
             return CliMissingRequiredVariableErr;
         }
+        if(var_v.err) {
+            cli->vars[i].v = var.notset;
+            continue;
+        }
+
         switch (var.type) {
             case CliStr:
-                {
-                    if(var_v.err) {
-                        cli->vars[i].v.str = var.notset.str;
-                        continue;
-                    }
+                { 
                     cli->vars[i].v.str = var_v.v; 
                     break;
                 }
             case CliI32:
                 {
-                    if(var_v.err) {
-                        cli->vars[i].v.i32 = var.notset.i32;
-                        continue;
-                    }
                     i32 var_v_i32;
                     if( !(var_v_i32 = atoi(var_v.v)) && strcmp(var_v.v, "0") ) {
                         return CliBadI32Err;
@@ -130,10 +121,6 @@ CliError _cli_populate_from_argmap(Cli* cli, map map) {
                 }
             case CliBool:
                 {
-                    if(var_v.err) {
-                        cli->vars[i].v.bool = var.notset.bool;
-                        continue;
-                    }
                     b32 var_v_b32;
                     if ((var_v_b32 = (!strcmp(var_v.v, "true") | ((!strcmp(var_v.v, "false")) << 1)) ) ) {
                         cli->vars[i].v.bool = (var_v_b32 == 2) ? 0 : 1;
